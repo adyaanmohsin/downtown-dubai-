@@ -1,0 +1,14 @@
+# Render "Blueprint": New + → Blueprint → pick this repository. Needs a paid instance because of the disk.
+services:
+  - type: web
+    name: dxb-game
+    runtime: docker
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: DATA_DIR
+        value: /data
+    disk:
+      name: dxb-data
+      mountPath: /data
+      sizeGB: 1
