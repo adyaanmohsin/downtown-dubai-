@@ -183,4 +183,4 @@ setInterval(() => {
 // drop connections that went silent
 setInterval(() => { const now = Date.now(); for (const p of players.values()) if (p.s && now - p.last > 20000) p.ws.close(); }, 5000);
 
-server.listen(PORT, () => console.log(`DXB server on :${PORT}  (data: ${DATA_DIR})`));
+server.listen(PORT, '0.0.0.0', () => console.log(`DXB server on :${PORT}  (data: ${DATA_DIR})`));
